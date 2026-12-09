@@ -1,4 +1,4 @@
-import Portfolio from "@/app/pages/portfolio";
+import Portfolio from "@/components/portfolio/Portfolio";
 
 export default function Page() {
   return <Portfolio />;
