@@ -4,15 +4,16 @@ export const PROFILE = {
   name: 'Navneet Shahi',
   user: 'navneet',
   host: 'rhel9',
-  role: 'Site Reliability / Platform Engineer',
-  location: 'Delhi, India',
+  role: 'DevOps Engineer',
+  location: 'Noida, Uttar Pradesh, India',
   email: 'navneetshahi345@gmail.com',
   github: 'https://github.com/Navneet072300',
   githubHandle: 'Navneet072300',
-  linkedin: 'https://linkedin.com/in/navneet-shahi',
+  linkedin: 'https://linkedin.com/in/navneet-shahi-4636191a9',
+  linkedinHandle: 'linkedin.com/in/navneet-shahi-4636191a9',
   resume: '/resume.pdf',
   summary:
-    'SRE / Platform Engineer with hands-on production experience operating Kubernetes across AWS EKS and Red Hat OpenShift. Merged contributor to Argo CD (CNCF). I work on GitOps, CI/CD, infrastructure-as-code, secrets management and observability, with a focus on reliability, automation and cutting operational toil.',
+    'DevOps Engineer who builds and operates production infrastructure at scale — equally comfortable writing code and running the systems it ships to. I design GitOps-driven delivery, automate away operational toil, and keep large Kubernetes environments reliable across cloud and on-prem. A merged CNCF contributor who treats infrastructure as software: version-controlled, tested and observable.',
 };
 
 export const PROMPT = `[${PROFILE.user}@${PROFILE.host} ~]$`;
@@ -24,12 +25,12 @@ export interface Namespace {
 }
 
 export const NAMESPACES: Namespace[] = [
-  { name: 'orchestration', pods: ['kubernetes', 'openshift', 'docker', 'helm', 'kustomize'] },
-  { name: 'gitops-cicd', pods: ['argocd', 'github-actions'] },
+  { name: 'orchestration', pods: ['kubernetes', 'openshift', 'openshift-virt', 'docker', 'helm'] },
+  { name: 'gitops-cicd', pods: ['argocd', 'github-actions', 'git', 'github'] },
   { name: 'cloud-iac', pods: ['aws-eks', 'aws-ec2', 'aws-iam', 'aws-vpc', 'aws-s3', 'route53', 'terraform'] },
-  { name: 'observability', pods: ['prometheus', 'grafana', 'loki', 'tempo', 'opentelemetry'] },
-  { name: 'networking-sec', pods: ['nginx', 'haproxy', 'vault', 'gvisor', 'trivy'] },
-  { name: 'kube-system', pods: ['linux-rhel', 'bash', 'python', 'go', 'fastapi', 'javascript'] },
+  { name: 'observability', pods: ['prometheus', 'grafana', 'loki'] },
+  { name: 'networking-sec', pods: ['nginx', 'haproxy', 'load-balancing', 'http-tcp', 'vault'] },
+  { name: 'kube-system', pods: ['linux', 'bash', 'python', 'javascript'] },
 ];
 
 export interface Job {
@@ -43,26 +44,32 @@ export interface Job {
 export const EXPERIENCE: Job[] = [
   {
     unit: 'keen-and-able.service',
-    role: 'Site Reliability / DevOps Engineer',
+    role: 'DevOps Engineer',
     company: 'Keen and Able Pvt Ltd',
     since: 'Jun 2025',
     clients: [
       {
-        name: 'coredge',
-        env: 'AWS EKS · production',
+        name: 'fortna',
+        env: 'Red Hat OpenShift · production',
         logs: [
-          'Operate and troubleshoot production workloads on AWS EKS — deployments, namespaces and pod lifecycle for containerized microservices.',
-          'Built GitOps delivery with Argo CD for automated, auditable deployments; authored and maintain Helm charts as the packaging standard.',
-          'Engineered CI/CD pipelines in GitHub Actions covering build, test and rolling production releases.',
-          'Stood up Prometheus metrics/alerting and Grafana dashboards for application and cluster health, improving incident visibility.',
+          'Manage production infrastructure on Red Hat OpenShift — operating cluster workloads, namespaces and application lifecycle across environments.',
+          'Drove GitOps-based delivery with Argo CD for automated, auditable rollouts and continuous reconciliation of desired state.',
+        ],
+      },
+      {
+        name: 'coredge',
+        env: 'Kubernetes · production',
+        logs: [
+          'Built automated CI/CD pipelines with GitHub Actions, enabling faster and more reliable delivery of backend services.',
+          'Set up HashiCorp Vault for centralized secrets management and Kubernetes-integrated secret injection.',
         ],
       },
       {
         name: 'kpmg',
         env: 'Red Hat OpenShift · production',
         logs: [
-          'Deployed and operated a multi-node Red Hat OpenShift cluster in production, including OpenShift Virtualization for VM provisioning.',
-          'Configured NGINX ingress and HAProxy load balancing; designed internal networking, storage classes and ingress routing.',
+          'Deployed and managed a multi-node Red Hat OpenShift cluster in production.',
+          'Implemented NGINX ingress and HAProxy-based load balancing.',
         ],
       },
     ],
@@ -71,10 +78,9 @@ export const EXPERIENCE: Job[] = [
 
 export const EDUCATION = {
   unit: 'chandigarh-university.service',
-  degree: 'B.E. Computer Science & Engineering (DevOps specialization)',
-  school: 'Chandigarh University',
-  period: '2021 – 2025',
-  cgpa: '7.93',
+  degree: 'B.E. Computer Science and Engineering',
+  school: 'Chandigarh University, Mohali',
+  period: 'Jul 2021 – May 2025',
 };
 
 export interface Project {
@@ -98,11 +104,11 @@ export const PROJECTS: Project[] = [
     description:
       'Self-hosted serverless Postgres platform on AWS EKS, in the spirit of Neon/Supabase.',
     highlights: [
-      'Scale-to-zero: idle instances → 0 replicas with PVC retained, ~15s auto-resume',
-      'PITR via WAL archiving to S3, streaming read replicas, signed webhooks',
-      'Full AWS infra (VPC, EKS, RDS, ECR) in Terraform; HPA 2–10 pods + PDB',
+      'Scale-to-zero when idle — data retained, instance resumes in ~15s',
+      'Point-in-time recovery via WAL backups to S3, read replicas',
+      'Signed webhooks with retries and usage tracking; infra in Terraform',
     ],
-    stack: ['FastAPI', 'AWS EKS', 'Terraform', 'PgBouncer', 'Next.js', 'GitHub Actions'],
+    stack: ['FastAPI', 'PostgreSQL', 'AWS EKS', 'Terraform', 'PgBouncer', 'Next.js', 'GitHub Actions'],
     github: 'https://github.com/Navneet072300/arc',
     replicas: 3,
     featured: true,
@@ -126,10 +132,15 @@ export const PROJECTS: Project[] = [
   {
     name: 'mini-k8s',
     title: 'Mini-Kubernetes-Clone',
-    tagline: 'Container scheduler from scratch',
+    tagline: 'Kubernetes-inspired orchestrator',
     description:
-      'A Kubernetes-inspired scheduler and orchestrator written from scratch in Python — runs real Docker workloads, or a built-in simulation layer when Docker is unavailable.',
-    stack: ['Python', 'FastAPI', 'Docker'],
+      'A small container orchestrator inspired by Kubernetes, with a controller that reconciles desired vs actual container state.',
+    highlights: [
+      'Scheduler, HTTP/TCP/exec health probes, round-robin and least-connections load balancing',
+      'FastAPI REST API with Swagger docs',
+      'kubectl-style CLI (Click): deploy, scale, logs, watch',
+    ],
+    stack: ['Python', 'FastAPI', 'Docker SDK', 'Click'],
     github: 'https://github.com/Navneet072300/Mini-Kubernetes-Clone',
     replicas: 2,
   },

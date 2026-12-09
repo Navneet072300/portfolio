@@ -18,14 +18,14 @@ function Contact() {
             Let&apos;s keep things <span className="text-term-green">running</span>.
           </h2>
           <p className="mb-8 max-w-md text-[15px] leading-7 text-term-text/75">
-            Open to SRE, platform and DevOps roles, and to conversations about Kubernetes, GitOps and reliability.
+            Open to DevOps and platform engineering roles, and to conversations about Kubernetes, GitOps and reliability.
             Use the shell, or the plain links below.
           </p>
           <div className="flex flex-col gap-2 font-mono text-[13px]">
             {[
               { href: `mailto:${PROFILE.email}`, icon: <Mail size={14} />, text: PROFILE.email },
               { href: PROFILE.github, icon: <FaGithub size={14} />, text: `github.com/${PROFILE.githubHandle}` },
-              { href: PROFILE.linkedin, icon: <FaLinkedin size={14} />, text: 'linkedin.com/in/navneet-shahi' },
+              { href: PROFILE.linkedin, icon: <FaLinkedin size={14} />, text: PROFILE.linkedinHandle },
             ].map(l => (
               <a
                 key={l.href}

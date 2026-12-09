@@ -53,7 +53,7 @@ function run(raw: string): React.ReactNode | 'clear' {
         <div>
           <div>email    {link(`mailto:${PROFILE.email}`, PROFILE.email)}</div>
           <div>github   {link(PROFILE.github, `github.com/${PROFILE.githubHandle}`)}</div>
-          <div>linkedin {link(PROFILE.linkedin, 'linkedin.com/in/navneet-shahi')}</div>
+          <div>linkedin {link(PROFILE.linkedin, PROFILE.linkedinHandle)}</div>
         </div>
       );
     case 'email':

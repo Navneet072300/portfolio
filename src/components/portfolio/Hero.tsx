@@ -23,9 +23,9 @@ const SCRIPT: Step[] = [
     cmd: 'kubectl get node navneet',
     out: (
       <div className="overflow-x-auto whitespace-pre text-[12px]">
-        <div className="text-term-dim">NAME      STATUS   ROLES                 AGE    VERSION</div>
+        <div className="text-term-dim">NAME      STATUS   ROLES                    AGE    VERSION</div>
         <div>
-          navneet   <span className="text-term-green">Ready</span>    sre,platform,gitops   <Age />   v1.31
+          navneet   <span className="text-term-green">Ready</span>    devops,platform,gitops   <Age />   v1.31
         </div>
       </div>
     ),
@@ -98,7 +98,7 @@ export default function Hero() {
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-term-line bg-term-panel/80 px-3 py-1 font-mono text-[11px] text-term-dim backdrop-blur">
           <StatusDot />
           <span>
-            node/<span className="text-term-text">navneet</span> · Ready · open to SRE / platform roles
+            node/<span className="text-term-text">navneet</span> · Ready · open to DevOps / platform roles
           </span>
         </div>
 

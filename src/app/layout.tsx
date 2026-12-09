@@ -14,11 +14,11 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Navneet Shahi — SRE / Platform Engineer",
+  title: "Navneet Shahi — DevOps Engineer",
   description:
-    "Site Reliability / Platform Engineer operating Kubernetes on AWS EKS and Red Hat OpenShift. GitOps with Argo CD, Terraform, Prometheus & Grafana. Argo CD (CNCF) contributor.",
+    "DevOps Engineer operating production Kubernetes on Red Hat OpenShift and AWS. GitOps with Argo CD, GitHub Actions, Terraform, Vault, Prometheus & Grafana. Argo CD (CNCF) contributor.",
   openGraph: {
-    title: "Navneet Shahi — SRE / Platform Engineer",
+    title: "Navneet Shahi — DevOps Engineer",
     description: "Kubernetes · RHEL · GitOps · Observability",
     type: "website",
   },

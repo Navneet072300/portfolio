@@ -13,12 +13,13 @@ const FETCH: [string, React.ReactNode][] = [
   ['Role', PROFILE.role],
   ['Uptime', 'in production since Jun 2025'],
   ['Shell', 'bash 5.1'],
-  ['Clusters', 'AWS EKS, Red Hat OpenShift'],
-  ['GitOps', 'Argo CD, Helm, Kustomize'],
+  ['Clusters', 'Red Hat OpenShift, Kubernetes, AWS EKS'],
+  ['GitOps', 'Argo CD, Helm'],
   ['CI/CD', 'GitHub Actions'],
   ['IaC', 'Terraform'],
-  ['Observability', 'Prometheus, Grafana, Loki, Tempo, OTel'],
+  ['Observability', 'Prometheus, Grafana, Loki'],
   ['Secrets', 'HashiCorp Vault'],
+  ['Systems', 'Linux, NGINX, HAProxy, networking'],
   ['Upstream', 'Argo CD contributor (CNCF)'],
 ];
 
@@ -196,7 +197,7 @@ export function Experience() {
           </p>
           <p className="pl-4 text-term-dim">
             {'    '}Active: <span className="text-term-text">inactive (dead)</span> — exited{' '}
-            <span className="text-term-green">status=0/SUCCESS</span> · {EDUCATION.period} · CGPA {EDUCATION.cgpa}
+            <span className="text-term-green">status=0/SUCCESS</span> · {EDUCATION.period}
           </p>
         </TermWindow>
       </div>
